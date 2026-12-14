@@ -1,0 +1,59 @@
+/* CookieWow banner — restyle only.
+   CookieWow (cookiecdn.com/cwc.js) draws the banner, its text comes from the CookieWow dashboard, and its
+   scripts decide what is shown. This file changes the look and nothing else: no text, no content:"",
+   and it never shows or hides a part (the live config hides the description and "Change Preferences";
+   if the dashboard turns them on, they get the styles at the bottom).
+   Selectors use CookieWow's stable cwc-* class names, never the generated cwc-css-*-cwc ones, and start
+   with three classes so they outrank CookieWow's own single-class rules whatever order the CSS loads in.
+   Needs the design tokens (:root custom properties in styles.css / styles/tokens.css).
+   Markup copied from suffix.works on 2026-12-11; recheck after a CookieWow update.
+   Not covered: the preferences modal (unreachable with the current config). */
+
+/* the bar: full width at the bottom, white like the site header, one rule on top */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-float-container{position:fixed;z-index:1000000;left:0;right:0;bottom:0;padding:0}   /* position and z-index as CookieWow sets them */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-container{
+  position:relative;max-width:none;width:100%;margin:0;padding:var(--space-12) 0;
+  display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));align-items:center;
+  background:var(--color-surface);color:var(--color-text);border:0;border-top:1px solid var(--color-rule);border-radius:0;box-shadow:none;
+  font-family:var(--font-sans);font-size:var(--body-size);line-height:var(--body-lh);-webkit-font-smoothing:antialiased}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-content{display:contents}
+
+/* title: columns 1–2, on the 10px line */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-content-main{grid-column:1/span 2;padding:0 var(--pad);margin:0}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-title{margin:0;color:var(--color-text);font-family:inherit;font-size:var(--body-size);font-weight:400;line-height:var(--body-lh)}
+
+/* buttons: columns 3–4, ending before the close icon; 44px tall, 18px sides, like every button on the site */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-content-aside{grid-column:3/-1;display:flex;justify-content:flex-end;align-items:center;gap:var(--space-12);margin:0;padding:0 54px 0 var(--pad)}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-accept-button-wrapper{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0;padding:0}   /* one width: both take the wider one */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk :is(.cwc-reject-button,.cwc-accept-button){
+  display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:var(--btn-h,44px);margin:0;padding:0 var(--btn-pad-x,18px) var(--optical-pad,.44em);border:0;border-radius:0;
+  font-family:inherit;font-size:var(--btn-size,14px);font-weight:400;line-height:1;letter-spacing:0;cursor:pointer;transition:opacity .2s ease}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-accept-button{background:var(--color-text);color:var(--color-on-inverse)}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-reject-button{background:var(--color-surface);color:var(--color-text);box-shadow:inset 0 0 0 1px var(--color-text)}
+
+/* close: 44px target, icon 10px from the right edge */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-close-button{
+  position:absolute;top:50%;right:calc(var(--pad) - 16px);transform:translateY(-50%);
+  display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--color-text);cursor:pointer}
+
+/* only if the dashboard shows them */
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-desc{margin:var(--space-4) 0 0;color:var(--color-text-muted);font-family:inherit;font-size:var(--label-size);line-height:var(--label-lh);max-width:var(--measure)}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-setting-button-wrapper{margin:0;padding:0}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-setting-button{display:inline-flex;align-items:center;min-height:var(--btn-h,44px);color:var(--color-text);font-family:var(--font-serif);font-size:var(--label-size);text-decoration:none;cursor:pointer;transition:opacity .2s ease}
+
+/* hover = fade, focus = the site's outline */
+@media (hover:hover){
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk :is(.cwc-reject-button,.cwc-accept-button,.cwc-setting-button,.cwc-banner-close-button):hover{opacity:.7}
+}
+.cwc-sdk-container .cwc-cookie-banner-ui-sdk :is(button,[role=button]):focus-visible{outline:2px solid var(--color-text);outline-offset:2px}
+
+/* phones: title on its own row beside the close icon, then the two buttons one per column */
+@media (max-width:760px){
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-container{row-gap:var(--space-12);padding-bottom:calc(var(--space-12) + env(safe-area-inset-bottom,0px))}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-content-main{grid-column:1/-1;padding-right:54px}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-content-aside{grid-column:1/-1;display:block;padding:0}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-accept-button-wrapper{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:0}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk :is(.cwc-reject-button,.cwc-accept-button){margin:0 var(--pad)}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-setting-button-wrapper{padding:0 var(--pad)}
+  .cwc-sdk-container .cwc-cookie-banner-ui-sdk .cwc-banner-close-button{top:var(--space-12);transform:none;margin-top:calc((var(--body-size) * var(--body-lh) - 44px) / 2)}
+}
